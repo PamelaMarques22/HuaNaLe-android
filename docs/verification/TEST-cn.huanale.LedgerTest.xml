@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.huanale.LedgerTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-29T00:29:38" hostname="d645e9adff4a" time="2.873">
+  <properties/>
+  <testcase name="anomalies" classname="cn.huanale.LedgerTest" time="0.019"/>
+  <testcase name="merchantAndTime" classname="cn.huanale.LedgerTest" time="0.041"/>
+  <testcase name="alipay" classname="cn.huanale.LedgerTest" time="0.03"/>
+  <testcase name="mismatch" classname="cn.huanale.LedgerTest" time="0.001"/>
+  <testcase name="archive" classname="cn.huanale.LedgerTest" time="2.707"/>
+  <testcase name="repeated" classname="cn.huanale.LedgerTest" time="0.0"/>
+  <testcase name="csv" classname="cn.huanale.LedgerTest" time="0.007"/>
+  <testcase name="xlsx" classname="cn.huanale.LedgerTest" time="0.051"/>
+  <testcase name="merge" classname="cn.huanale.LedgerTest" time="0.001"/>
+  <testcase name="money" classname="cn.huanale.LedgerTest" time="0.0"/>
+  <testcase name="actualAmount" classname="cn.huanale.LedgerTest" time="0.002"/>
+  <testcase name="privateTitles" classname="cn.huanale.LedgerTest" time="0.0"/>
+  <testcase name="refunds" classname="cn.huanale.LedgerTest" time="0.002"/>
+  <testcase name="categories" classname="cn.huanale.LedgerTest" time="0.006"/>
+  <testcase name="rejectNoise" classname="cn.huanale.LedgerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=HuaNaLe Personal
+Signer #1 certificate SHA-256 digest: 01679ac7d492a2663f95640f47a3ab5ef564151480888db30f1c50ebe3e393d1
+Signer #1 certificate SHA-1 digest: d9fc616a554dd9992e8de7272747ff6dd20b2113
+Signer #1 certificate MD5 digest: e141782030b53f4518e4e5b48cb7b034
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: e117c26383deb7faef2abc7f2209fac9930864c5a0977f488952e6a315088ff7
+Signer #1 public key SHA-1 digest: 3b9eed5cdd0ec79463250b3320278ec20497b9ae
+Signer #1 public key MD5 digest: 88d2847c44b8a11530adc1f67fc32b25

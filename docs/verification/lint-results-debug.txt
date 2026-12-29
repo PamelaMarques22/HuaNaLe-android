@@ -1,0 +1,148 @@
+/workspace/Hua/app/build.gradle:23: Warning: A newer version of androidx.compose:compose-bom than 2024.12.01 is available: 2026.12.00 [GradleDependency]
+    implementation platform('androidx.compose:compose-bom:2024.12.01')
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/Hua/app/build.gradle:26: Warning: A newer version of androidx.activity:activity-compose than 1.10.1 is available: 1.13.1 [GradleDependency]
+    implementation 'androidx.activity:activity-compose:1.10.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/Hua/app/build.gradle:27: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/workspace/Hua/app/src/main/AndroidManifest.xml:24: Warning: Exported content providers can provide access to potentially sensitive data [ExportedContentProvider]
+        <provider android:name=".Ingest" android:authorities="cn.huanale.ingest" android:exported="true"/>
+         ~~~~~~~~
+
+   Explanation for issues of type "ExportedContentProvider":
+   Content providers are exported by default and any application on the system
+   can potentially use them to read and write data. If the content provider
+   provides access to sensitive data, it should be protected by specifying
+   export=false in the manifest or by protecting it with a permission that can
+   be granted to other applications.
+
+   https://goo.gle/ExportedContentProvider
+
+/workspace/Hua/app/src/main/java/cn/huanale/Store.kt:15: Warning: Do not place Android context classes in static fields (static reference to Store which has field context pointing to Context); this is a memory leak [StaticFieldLeak]
+        private var db:Store?=null
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+/workspace/Hua/app/src/main/java/cn/huanale/Background.kt:30: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                val tree=Uri.parse(requireNotNull(prefs.getString("dir",null)))
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Background.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                            prefs.edit().putString(key,mark).apply()
+                            ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Background.kt:47: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                prefs.edit().putLong("scanned",System.currentTimeMillis()).apply()
+                ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:13: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    prefs.edit().putString("failure",reason).apply()
+    ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:20: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    prefs.edit().putLong(key+pkg,System.currentTimeMillis()).putString(key+"Ver"+pkg,version(pkg))
+    ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:69: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putString("capture"+key+pkg,result).putLong("captureAt"+key+pkg,System.currentTimeMillis()).apply()
+        ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:103: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                    c.prefs.edit().putInt("moduleBuild"+pkg,extras?.getInt("build",0) ?: 0).apply()
+                    ~~~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Listener.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        service.prefs.edit().putLong("listenerAttached",System.currentTimeMillis()).apply()
+        ~~~~~~~~~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:51: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putString("dir",uri.toString()).apply()
+            ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:58: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            runCatching {contentResolver.releasePersistableUriPermission(Uri.parse(it),Intent.FLAG_GRANT_READ_URI_PERMISSION)}
+                                                                         ~~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:60: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().remove("dir").apply()
+        ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:73: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                    prefs.edit().apply {prefs.all.keys.filter {it.startsWith("scan")}.forEach {remove(it)} }.apply()
+                    ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:127: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putBoolean("lock",value).apply()
+        ~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/PaymentModule.kt:29: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            app.contentResolver.call(Uri.parse(BRIDGE),action,null,data)
+                                     ~~~~~~~~~~~~~~~~~
+/workspace/Hua/app/src/main/java/cn/huanale/Screens.kt:119: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            if(old==null && now!="未检测到") a.prefs.edit().putString("base"+pkg,now).apply()
+                                         ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 20 warnings

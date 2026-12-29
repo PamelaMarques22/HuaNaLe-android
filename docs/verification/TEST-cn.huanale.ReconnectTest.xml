@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.huanale.ReconnectTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-29T00:29:41" hostname="d645e9adff4a" time="0.778">
+  <properties/>
+  <testcase name="actualCallbacksUpdateStateAndCancelOldRetries" classname="cn.huanale.ReconnectTest" time="0.137"/>
+  <testcase name="chatCredentialsAndUnconfirmedAmountsAreNotBooked" classname="cn.huanale.ReconnectTest" time="0.163"/>
+  <testcase name="permissionWithoutCallbackRetriesThenStops" classname="cn.huanale.ReconnectTest" time="0.085"/>
+  <testcase name="livePostAndModuleAndReplayBecomeOneBill" classname="cn.huanale.ReconnectTest" time="0.132"/>
+  <testcase name="bootAndUpdateRebindOnlyWithPermission" classname="cn.huanale.ReconnectTest" time="0.075"/>
+  <testcase name="replayOnlyRecentPaymentAlertsAndAvoidDoubleCounting" classname="cn.huanale.ReconnectTest" time="0.186"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

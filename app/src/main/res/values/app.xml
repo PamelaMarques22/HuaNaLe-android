@@ -1,0 +1,11 @@
+<resources>
+    <string name="widget_title">花哪了　/　今日净消费</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#102F2C</item>
+        <item name="android:colorAccent">#13755F</item>
+    </style>
+    <string-array name="scope">
+        <item>com.tencent.mm</item><item>com.eg.android.AlipayGphone</item>
+    </string-array>
+</resources>
