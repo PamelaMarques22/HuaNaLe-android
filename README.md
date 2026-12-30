@@ -12,7 +12,7 @@
 - **五个主页面**：首页、账单、统计、核查、我的。
 - **双通道自动记账（可独立开关）**：
   1. 系统通知监听（`NotificationListenerService`）：只处理微信（`com.tencent.mm`）和支付宝（`com.eg.android.AlipayGphone`）的通知，按标题与内容规则过滤支付结果。
-  2. 传统 Xposed 模块（API 82，`assets/xposed_init` 指向 `cn.huanale.PaymentModule`）：在目标应用进程内观察公开的 Android 通知调用（`NotificationManager.notify`），把匹配到的支付信息写入本地账本。不读取微信/支付宝私有消息数据库。
+  2. 传统 Xposed 模块（API 82，`assets/xposed_init` 指向 `cn.huanale.PaymentModule`）：在目标应用进程内同时观察公开的 Android 通知调用（`NotificationManager.notify`），以及 `DeepHook.kt` 中的支付消息路径。微信侧 hook WCDB `com.tencent.wcdb.database.SQLiteDatabase.insertWithOnConflict`，仅处理 `message` 表里来自微信支付（`gh_3dfda90e39d6`）和微信收款助手（`gh_f0a92aa7146c`）的入站消息；支付宝侧 hook `com.alipay.mobile.rome.longlinkservice.syncmodel.SyncMessage.getData`，从同步消息中提取含金额标记的文本。解析后的交易字段写入本地账本。模块不打开微信/支付宝的数据库文件做离线查询，但会在目标进程内读取上述支付相关消息写入/同步结果，因此比“只看系统通知”更深入，也更依赖目标应用内部类名与字段，版本变化可能导致失效。
 - **去重与对账核查**：按摘要、通知标识、平台单号、时间窗口与商户/金额规则合并重复记录；区分退款、部分退款、跨月退款；支持导入微信/支付宝官方账单文件进行核对（新增、合并、跳过、仅官方、未对上官方）。
 - **账单文件导入**：支持 UTF-8 / GB18030 CSV 和 XLSX（首个工作表）；也支持通过系统目录选择器（SAF）选定本机目录定期自动检查。不支持 PDF、加密 ZIP、旧版 XLS。
 - **图片补记与本地 OCR**：手动裁剪后的付款截图用本地打包的 ML Kit 中文模型识别金额等字段，校对后保存，不调用云端 API。
@@ -76,7 +76,7 @@
 | 能力 | 授权入口 | 实际作用范围 | 风险与边界说明 |
 |---|---|---|---|
 | **通知使用权**（读取通知权限） | 系统设置 → 通知使用权（应用内也有跳转按钮） | 继承自 `NotificationListenerService`。系统授权层面允许读取通知栏通知；应用代码限定只处理包名为微信、支付宝的通知，并排除聊天会话、可回复会话、汇总与非支付标题的通知，项目文档称不保存通知原文 | 系统弹窗提示的范围是「所有通知」，具体限制依赖应用自身代码。可在系统设置随时关闭 |
-| **Xposed / LSPosed 模块注入** | LSPosed 管理器 → 模块 → 启用并勾选作用域 | 只需勾选微信（`com.tencent.mm`）和支付宝（`com.eg.android.AlipayGphone`），**无需**勾选系统框架、系统界面或其他应用。模块在目标进程内 hook `Application.attach` 与 `NotificationManager.notify` | 属于向目标应用进程注入代码。支付平台有自身风控与环境检测机制，是否被检测、是否影响正常使用**未在真机充分验证**，请自行评估风险；不授予该权限，应用仍可靠通知监听/文件导入使用 |
+| **Xposed / LSPosed 模块注入** | LSPosed 管理器 → 模块 → 启用并勾选作用域 | 只需勾选微信（`com.tencent.mm`）和支付宝（`com.eg.android.AlipayGphone`），**无需**勾选系统框架、系统界面或其他应用。模块在目标进程内 hook `Application.attach`、`NotificationManager.notify`，并由 `DeepHook.kt` hook 微信 WCDB `SQLiteDatabase.insertWithOnConflict`（`message` 表中的微信支付/收款助手入站消息）以及支付宝 `SyncMessage.getData` | 属于向目标应用进程注入代码，且会接触目标应用内部支付消息路径，不只是系统通知栏。支付平台有自身风控与环境检测机制，内部 hook 也可能随微信/支付宝版本失效或被检测；是否影响正常使用**未在真机充分验证**，请自行评估风险。不授予该权限，应用仍可靠通知监听/文件导入使用。LSPosed 日志只应出现 hook 计数、未识别文本长度等诊断信息，不应包含商户名、金额或原始消息正文 |
 | **包可见性 `<queries>`**（非权限） | 随清单自动生效 | 清单声明允许查询 `com.tencent.mm` 和 `com.eg.android.AlipayGphone` 这两个特定包 | 不等于获取「全量应用列表」，无法借此枚举其他已安装应用 |
 | **导出写入桥 `Ingest` ContentProvider**（组件暴露面） | 随清单导出（`android:exported="true"`，authority 为 `cn.huanale.ingest`） | 供 Xposed 模块把解析出的支付信息跨进程写回应用。只实现 `call()` 的 `ready` / `payment` 两个方法；校验调用方包名必须是微信或支付宝，且 `Binder.getCallingUid()` 确实对应该包 UID；`query`/`insert`/`update`/`delete` 均不执行操作（直接返回 `null` 或 `0`） | 普通无 root 应用无法伪造微信/支付宝 UID；但**拥有 Root 权限的恶意软件**仍可伪造调用写入脏数据。它只提供写入接口，不开放读取、修改已有行或删除账本数据 |
 | 其他导出组件 | 随清单声明 | `Listener` 服务受系统签名权限 `BIND_NOTIFICATION_LISTENER_SERVICE` 保护，`ImportJob` 受 `BIND_JOB_SERVICE` 保护，普通第三方应用无法直接调用；`ReconnectReceiver`、`SpendingWidget` 均设为 `exported="false"` | 风险较低 |
@@ -127,7 +127,7 @@ $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose HuaNaLe-signed.apk
 
 ## 代码结构
 
-- `PaymentModule.kt`、`Capture.kt`、`Listener.kt`：Xposed 模块入口、模块内通知捕获与只写桥 `Ingest`、系统通知监听服务。
+- `PaymentModule.kt`、`DeepHook.kt`、`Capture.kt`、`Listener.kt`：Xposed 模块入口、微信/支付宝进程内支付消息 hook、模块内通知捕获与只写桥 `Ingest`、系统通知监听服务。
 - `Parse.kt`、`Statement.kt`、`Ledger.kt`：支付通知规则、官方 CSV/XLSX 解码、交易建模、去重合并、退款与异常规则。
 - `Store.kt`、`Archive.kt`、`Background.kt`：SQLite 存储事务、`.hnl` 加密容器、后台目录导入 Job 与桌面小组件。
 - `Picker.kt`：悬浮分类选择器（使用 `SYSTEM_ALERT_WINDOW`）。
@@ -137,8 +137,8 @@ $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose HuaNaLe-signed.apk
 ## 已知限制与免责声明
 
 - 项目为个人本地记账工具，未在真实手机和 LSPosed 真机注入环境做充分验收；Robolectric 测试不能代替实机表现。
-- 微信、支付宝的通知模板与版本差异很大：若平台不发系统通知、隐藏金额、折叠通知或仅站内提醒，两条实时通道都可能漏记，此时请使用官方账单导入核对。
-- 模块通道涉及目标应用进程注入，存在触发平台安全机制的可能。若怀疑影响支付或账号安全，请先在 LSPosed 中禁用本模块，改用纯通知监听或手动/文件记账。
+- 微信、支付宝的通知模板、内部消息格式与版本差异很大：若平台不发系统通知、隐藏金额、折叠通知，或内部支付消息字段变化，通知通道和 `DeepHook` 通道都可能漏记，此时请使用官方账单导入核对。
+- 模块通道涉及目标应用进程注入，并读取微信/支付宝进程内的支付相关消息，存在触发平台安全机制的可能。若怀疑影响支付或账号安全，请先在 LSPosed 中禁用本模块，改用纯通知监听或手动/文件记账。
 - 规则置信度分值（72～100）只是字段完整度与来源参考，不代表统计准确率。
 
 ## 项目文档
@@ -147,4 +147,4 @@ $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose HuaNaLe-signed.apk
 - [激活与兼容性](docs/激活与兼容性.md)
 - [权限说明](docs/权限说明.md)
 - [源码研究与许可](docs/源码研究.md)
-- [测试报告（1.0.1 基线）](docs/测试报告.md)
+- [测试报告（1.2.0）](docs/测试报告.md)

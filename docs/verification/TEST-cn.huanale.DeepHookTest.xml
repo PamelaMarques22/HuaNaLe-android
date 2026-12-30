@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.huanale.DeepHookTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-30T00:55:47" hostname="cursor" time="8.235">
+  <properties/>
+  <testcase name="hookFailureLogOmitsExceptionMessage" classname="cn.huanale.DeepHookTest" time="7.237"/>
+  <testcase name="alipayReadsNestedJsonAndSkipsItemsWithoutAmount" classname="cn.huanale.DeepHookTest" time="0.181"/>
+  <testcase name="wechatFallsBackToCreateTimeWhenMessageIdMissing" classname="cn.huanale.DeepHookTest" time="0.115"/>
+  <testcase name="alipayFlattensTitleContentAndMoney" classname="cn.huanale.DeepHookTest" time="0.099"/>
+  <testcase name="wechatInsertsMissingFieldColons" classname="cn.huanale.DeepHookTest" time="0.075"/>
+  <testcase name="unrecognizedLogOmitsMerchantAmountAndPayload" classname="cn.huanale.DeepHookTest" time="0.122"/>
+  <testcase name="flattenStopsAtDepthLimitAndKeepsPlainLines" classname="cn.huanale.DeepHookTest" time="0.091"/>
+  <testcase name="wechatRejectsOtherTablesTalkersOutgoingAndEmpty" classname="cn.huanale.DeepHookTest" time="0.17"/>
+  <testcase name="wechatAcceptsIncomingPayAndCollectionAssistant" classname="cn.huanale.DeepHookTest" time="0.137"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.huanale.RenderTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-29T00:29:42" hostname="d645e9adff4a" time="19.501">
+<testsuite name="cn.huanale.RenderTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-30T00:56:12" hostname="cursor" time="13.843">
   <properties/>
-  <testcase name="openAndNavigate" classname="cn.huanale.RenderTest" time="19.501"/>
+  <testcase name="openAndNavigate" classname="cn.huanale.RenderTest" time="13.843"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[Invalid ID 0x00000000.
 ]]></system-err>

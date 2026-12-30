@@ -31,7 +31,7 @@ class PaymentModule:IXposedHookLoadPackage {
             for(attempt in 1..3){
                 val ok=runCatching { app.contentResolver.call(Uri.parse(BRIDGE),action,null,data) }
                 if(ok.isSuccess) return
-                XposedBridge.log("花哪了 发送失败: "+ok.exceptionOrNull())
+                XposedBridge.log("花哪了 发送失败: "+(ok.exceptionOrNull()?.javaClass?.name ?: "unknown"))
                 Thread.sleep(2000L*attempt)
             }
         }
