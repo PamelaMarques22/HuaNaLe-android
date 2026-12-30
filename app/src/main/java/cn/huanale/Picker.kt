@@ -13,6 +13,15 @@ private val ui=Handler(Looper.getMainLooper())
 private val queue=ArrayDeque<String>()
 private var showing=false
 
+internal fun resetPicker(){
+    ui.removeCallbacksAndMessages(null)
+    queue.clear()
+    showing=false
+}
+
+internal fun pickerQueueSize()=queue.size
+internal fun pickerShowing()=showing
+
 /** Floating category picker shown once for each newly recorded expense. */
 fun Context.askCategory(token:String){
     val app=applicationContext

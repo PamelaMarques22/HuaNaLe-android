@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.huanale.DeviceModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-29T00:29:18" hostname="d645e9adff4a" time="20.297">
+<testsuite name="cn.huanale.DeviceModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T00:55:56" hostname="cursor" time="10.09">
   <properties/>
-  <testcase name="concurrentEqualPayments" classname="cn.huanale.DeviceModelTest" time="12.835"/>
-  <testcase name="persistence" classname="cn.huanale.DeviceModelTest" time="0.162"/>
-  <testcase name="createActivity" classname="cn.huanale.DeviceModelTest" time="7.029"/>
-  <testcase name="rulesAndMultipleImports" classname="cn.huanale.DeviceModelTest" time="0.112"/>
-  <testcase name="notificationFilters" classname="cn.huanale.DeviceModelTest" time="0.158"/>
+  <testcase name="concurrentEqualPayments" classname="cn.huanale.DeviceModelTest" time="3.513"/>
+  <testcase name="persistence" classname="cn.huanale.DeviceModelTest" time="0.2"/>
+  <testcase name="createActivity" classname="cn.huanale.DeviceModelTest" time="6.153"/>
+  <testcase name="rulesAndMultipleImports" classname="cn.huanale.DeviceModelTest" time="0.062"/>
+  <testcase name="notificationFilters" classname="cn.huanale.DeviceModelTest" time="0.16"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[Invalid ID 0x00000000.
 ]]></system-err>

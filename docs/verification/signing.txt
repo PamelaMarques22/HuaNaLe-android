@@ -1,3 +1,11 @@
+# 花哪了 1.2.0 发布包签名核验
+# 对象：GitHub Releases v1.2.0 的 HuaNaLe-1.2.0-release-signed.apk
+# 大小：65217592 字节
+# APK SHA-256：3ce45d6aea86093c255a6c2486bb2da9d0415d64863198cc4f716fbf6d184b87
+# 下列内容为对该文件执行 `apksigner verify --verbose --print-certs` 的实际输出。
+# 证书 SHA-256 与 README 记载的本地自签名证书一致。
+# 原 1.0.1 交付版证书 SHA-256 01679ac7d492a2663f95640f47a3ab5ef564151480888db30f1c50ebe3e393d1 不再适用于本发布包。
+
 Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): false
@@ -6,12 +14,12 @@ Verified using v3.1 scheme (APK Signature Scheme v3.1): false
 Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
-Signer #1 certificate DN: CN=HuaNaLe Personal
-Signer #1 certificate SHA-256 digest: 01679ac7d492a2663f95640f47a3ab5ef564151480888db30f1c50ebe3e393d1
-Signer #1 certificate SHA-1 digest: d9fc616a554dd9992e8de7272747ff6dd20b2113
-Signer #1 certificate MD5 digest: e141782030b53f4518e4e5b48cb7b034
+Signer #1 certificate DN: CN=HuaNaLe Local Build, OU=Personal, O=HuaNaLe, L=Local, ST=Local, C=CN
+Signer #1 certificate SHA-256 digest: ab9a4b1d9970c70c61abb92c5f9e0d6e5c6ad9a2d231ae607e88c073074f2290
+Signer #1 certificate SHA-1 digest: 869fa674c613972506ba5e3ded0d74d5baba0ea2
+Signer #1 certificate MD5 digest: 3079321604c6326419c36040233f38dc
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 3072
-Signer #1 public key SHA-256 digest: e117c26383deb7faef2abc7f2209fac9930864c5a0977f488952e6a315088ff7
-Signer #1 public key SHA-1 digest: 3b9eed5cdd0ec79463250b3320278ec20497b9ae
-Signer #1 public key MD5 digest: 88d2847c44b8a11530adc1f67fc32b25
+Signer #1 public key SHA-256 digest: 0bfe422d2b9b82d0e2e5ecf3d64d7f039ae3cf777658b7809fce68db27a0c1d3
+Signer #1 public key SHA-1 digest: f10b8484455f50f670dfda69d3b3c12a2b21aec2
+Signer #1 public key MD5 digest: d22015efe6fbc6c77765ea312f20108b

@@ -1,10 +1,10 @@
-/workspace/Hua/app/build.gradle:23: Warning: A newer version of androidx.compose:compose-bom than 2024.12.01 is available: 2026.12.00 [GradleDependency]
+/workspace/app/build.gradle:23: Warning: A newer version of androidx.compose:compose-bom than 2024.12.01 is available: 2026.12.00 [GradleDependency]
     implementation platform('androidx.compose:compose-bom:2024.12.01')
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/workspace/Hua/app/build.gradle:26: Warning: A newer version of androidx.activity:activity-compose than 1.10.1 is available: 1.13.1 [GradleDependency]
+/workspace/app/build.gradle:26: Warning: A newer version of androidx.activity:activity-compose than 1.10.1 is available: 1.13.1 [GradleDependency]
     implementation 'androidx.activity:activity-compose:1.10.1'
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/workspace/Hua/app/build.gradle:27: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+/workspace/app/build.gradle:27: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -15,7 +15,7 @@
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-/workspace/Hua/app/src/main/AndroidManifest.xml:24: Warning: Exported content providers can provide access to potentially sensitive data [ExportedContentProvider]
+/workspace/app/src/main/AndroidManifest.xml:25: Warning: Exported content providers can provide access to potentially sensitive data [ExportedContentProvider]
         <provider android:name=".Ingest" android:authorities="cn.huanale.ingest" android:exported="true"/>
          ~~~~~~~~
 
@@ -28,7 +28,7 @@
 
    https://goo.gle/ExportedContentProvider
 
-/workspace/Hua/app/src/main/java/cn/huanale/Store.kt:15: Warning: Do not place Android context classes in static fields (static reference to Store which has field context pointing to Context); this is a memory leak [StaticFieldLeak]
+/workspace/app/src/main/java/cn/huanale/Store.kt:15: Warning: Do not place Android context classes in static fields (static reference to Store which has field context pointing to Context); this is a memory leak [StaticFieldLeak]
         private var db:Store?=null
         ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -46,49 +46,55 @@
 
    ViewModel classes should never point to Views or non-application Contexts.
 
-/workspace/Hua/app/src/main/java/cn/huanale/Background.kt:30: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Background.kt:30: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
                 val tree=Uri.parse(requireNotNull(prefs.getString("dir",null)))
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Background.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Background.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                             prefs.edit().putString(key,mark).apply()
                             ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Background.kt:47: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Background.kt:47: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                 prefs.edit().putLong("scanned",System.currentTimeMillis()).apply()
                 ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:13: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Capture.kt:13: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
     prefs.edit().putString("failure",reason).apply()
     ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:20: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Capture.kt:20: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
     prefs.edit().putLong(key+pkg,System.currentTimeMillis()).putString(key+"Ver"+pkg,version(pkg))
     ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:69: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Capture.kt:69: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit().putString("capture"+key+pkg,result).putLong("captureAt"+key+pkg,System.currentTimeMillis()).apply()
         ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Capture.kt:103: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Capture.kt:104: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                     c.prefs.edit().putInt("moduleBuild"+pkg,extras?.getInt("build",0) ?: 0).apply()
                     ~~~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Listener.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/Listener.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         service.prefs.edit().putLong("listenerAttached",System.currentTimeMillis()).apply()
         ~~~~~~~~~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:51: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/MainActivity.kt:51: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             prefs.edit().putString("dir",uri.toString()).apply()
             ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:58: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/MainActivity.kt:58: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
             runCatching {contentResolver.releasePersistableUriPermission(Uri.parse(it),Intent.FLAG_GRANT_READ_URI_PERMISSION)}
                                                                          ~~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:60: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/MainActivity.kt:60: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit().remove("dir").apply()
         ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:73: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/MainActivity.kt:73: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                     prefs.edit().apply {prefs.all.keys.filter {it.startsWith("scan")}.forEach {remove(it)} }.apply()
                     ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/MainActivity.kt:127: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/MainActivity.kt:127: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit().putBoolean("lock",value).apply()
         ~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/PaymentModule.kt:29: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
-            app.contentResolver.call(Uri.parse(BRIDGE),action,null,data)
-                                     ~~~~~~~~~~~~~~~~~
-/workspace/Hua/app/src/main/java/cn/huanale/Screens.kt:119: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/workspace/app/src/main/java/cn/huanale/MainActivity.kt:140: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putBoolean("askedOverlay",true).apply()
+            ~~~~~~~~~~~~
+/workspace/app/src/main/java/cn/huanale/MainActivity.kt:142: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                android.net.Uri.parse("package:$packageName"))) }
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/app/src/main/java/cn/huanale/PaymentModule.kt:32: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                val ok=runCatching { app.contentResolver.call(Uri.parse(BRIDGE),action,null,data) }
+                                                              ~~~~~~~~~~~~~~~~~
+/workspace/app/src/main/java/cn/huanale/Screens.kt:119: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             if(old==null && now!="未检测到") a.prefs.edit().putString("base"+pkg,now).apply()
                                          ~~~~~~~~~~~~~~
 
@@ -145,4 +151,21 @@
    </lint>
    ```
 
-0 errors, 20 warnings
+/workspace/app/src/main/java/cn/huanale/Picker.kt:52: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        text="¥${bill.money.display()}  ${bill.merchant}"
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 23 warnings
